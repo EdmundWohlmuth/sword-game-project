@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cpg6je2f0l4g4"]
+
+[ext_resource type="Script" uid="uid://ljjkcgkoa3ew" path="res://Managers/ui_manager.gd" id="1_us2w5"]
+[ext_resource type="PackedScene" uid="uid://cgnqpoxviwc2a" path="res://UI/combat_ui.tscn" id="2_o4hg6"]
+[ext_resource type="PackedScene" uid="uid://db06llcwd23qd" path="res://UI/wander_ui.tscn" id="3_mph5i"]
+
+[node name="UI_manager" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_us2w5")
+
+[node name="CombatUI" parent="." instance=ExtResource("2_o4hg6")]
+visible = false
+layout_mode = 1
+
+[node name="wander_ui" parent="." instance=ExtResource("3_mph5i")]
+layout_mode = 1

@@ -1,0 +1,198 @@
+extends CharacterBody3D
+
+const WALK_SPEED = 2
+const RUN_SPEED = 5
+const SPRINT_SPEED = 10
+const JUMP_VELOCITY = 4.5
+
+@onready var animation_tree: AnimationTree = $AnimationTree
+
+#region Camera
+# === NODES === #
+@onready var cam_pivot: Node3D = $CamPivot
+@onready var spring_arm_3d: SpringArm3D = $CamPivot/SpringArm3D
+@onready var camera_3d: Camera3D = $CamPivot/SpringArm3D/Camera3D
+# === VARS === #
+@export var camera_sensitivity:float = 0.5
+#endregion
+
+enum states
+{
+  WANDER,
+  COMBAT,
+  UI,
+  PAUSED,
+  CUTSCENE
+}
+var current_state:states = states.WANDER
+
+enum guards
+{
+  MIDDLE,
+  HIGH,
+  HIGH_RIGHT,
+  RIGHT,
+  LOW_RIGHT,
+  LOW_LEFT,
+  LEFT,
+  HIGH_LEFT
+}
+var current_guard:guards = guards.MIDDLE
+
+var current_speed:float = 0
+var linear_velocity:float = 0
+
+var toggle_walk:bool = false
+
+var has_long_weapon:bool = true
+var is_long_drawn:bool = false
+var has_short_weapon:bool = true
+var is_short_drawn:bool = false
+
+var is_cam_right:bool = true
+
+var cam_pos_right:Vector3 = Vector3(-0.3, 0.7, -0.3)
+var cam_pos_left:Vector3 = Vector3(0.3, 0.7, -0.3)
+
+var camera_input_dir:Vector2 = Vector2.ZERO
+
+var guard_positions:Array[Vector2] = [Vector2(0,0), Vector2(0,1), Vector2(1,1), Vector2(1,0), Vector2(1,-1),
+                                      Vector2(-1,-1), Vector2(-1, 0), Vector2(-1,1)]
+
+func _ready() -> void:
+  current_speed = RUN_SPEED
+  Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+## Specific Key Inputs
+func _input(event: InputEvent) -> void:
+  if current_state != states.COMBAT:
+    # Toggle walk / run
+    if event.is_action_pressed("Walk_Toggle"):
+      if set_walk_run() == false:
+        current_speed = WALK_SPEED
+        toggle_walk = true
+      else:
+        current_speed = RUN_SPEED
+        toggle_walk = false
+      
+    # Sprinting    
+    if event.is_action_pressed("Sprint"):
+      current_speed = SPRINT_SPEED
+    elif event.is_action_released("Sprint"):
+      if set_walk_run(): current_speed = WALK_SPEED
+      else: current_speed = RUN_SPEED
+   
+  # Temp 
+  if event.is_action_pressed("ui_cancel"):
+    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE ##TODO WHEN UI IS READY SET TO: Input.MOUSE_MODE_CONFINED
+    
+  # Drawing / sheathing weapons
+  if event.is_action_pressed("Draw_Long"): toggle_long_weapon()
+  if event.is_action_pressed("Draw_Short"): toggle_short_weapon()
+    
+  if event.is_action_pressed("Switch_Shoulder_View"): toggle_shoulder_view()
+
+
+## Mouse Movement
+func _unhandled_input(event: InputEvent) -> void:
+  var is_cam_motion := (
+    event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+  )
+  if is_cam_motion:
+    camera_input_dir = event.screen_relative * camera_sensitivity
+    if current_state == states.COMBAT: aim_melee_weapon()
+
+## SETS WALKING OR RUNNING SPEED
+func set_walk_run() -> bool:
+    if toggle_walk == false: return false
+    else: return true     
+
+## DRAWS / WITHDRAWS PLAYERS LONG WEAPON
+func toggle_long_weapon():
+  if is_short_drawn: toggle_short_weapon()
+  else:
+    if is_long_drawn: 
+      is_long_drawn = false
+      set_player_state(states.WANDER)
+    else: 
+      is_long_drawn = true
+      set_player_state(states.COMBAT)
+
+## DRAWS / WITHDRAWS PLAYERS SHORT WEAPON
+func toggle_short_weapon():
+  if is_long_drawn: toggle_long_weapon()
+  else:
+    if is_short_drawn: 
+      is_short_drawn = false
+      set_player_state(states.WANDER)
+    else: 
+      is_short_drawn = true
+      set_player_state(states.COMBAT)
+ 
+##TESTS
+
+## SWITCHES WHICH SHOULDER THE CAMERA IS OVER
+func toggle_shoulder_view():
+  if is_cam_right:
+    is_cam_right = false
+    spring_arm_3d.position = cam_pos_left
+  else:
+    is_cam_right = true
+    spring_arm_3d.position = cam_pos_right
+
+## CHANGES THE PLAYER STATE TO THE PASSED ARGUMENT 
+func set_player_state(state:states):
+  match state:
+    states.WANDER:
+      current_speed = RUN_SPEED
+      UiManager.set_wander()
+    states.COMBAT:
+      current_speed = WALK_SPEED
+      UiManager.set_combat()
+    
+  if state != current_state: current_state = state
+
+func aim_melee_weapon():
+  var previous_dist:float = 1000
+  
+  for x in guard_positions.size() -1:
+    if camera_input_dir.distance_to(guard_positions[x]) < previous_dist: 
+      previous_dist = camera_input_dir.distance_to(guard_positions[x])
+      current_guard = guards.get(x, 0)
+  
+  #print(guards.keys()[current_guard])
+  print(str(camera_input_dir))
+
+## Handles Movement
+func _physics_process(delta: float) -> void:
+  # Add the gravity.
+  if not is_on_floor():
+    velocity += get_gravity() * delta
+
+  # Handles Camera
+  cam_pivot.rotation.x += camera_input_dir.y * delta
+  
+  if current_state == states.WANDER: cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -PI / 2.0, PI / 3.0)
+  elif current_state == states.COMBAT: cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -PI / 24.0, PI / 24.0)
+  
+  rotation.y -= camera_input_dir.x * delta
+  camera_input_dir = Vector2.ZERO
+  
+  # Handle jump.
+  #if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+    #velocity.y = JUMP_VELOCITY
+
+  # Get the input direction and handle the movement/deceleration.
+  var input_dir := Input.get_vector("Right", "Left", "Backward", "Forward")
+  var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+  if direction:
+    velocity.x = direction.x * current_speed
+    velocity.z = direction.z * current_speed
+  else:
+    velocity.x = move_toward(velocity.x, 0, current_speed)
+    velocity.z = move_toward(velocity.z, 0, current_speed)
+
+  move_and_slide()
+  
+  #print(str(linear_velocity))
+  linear_velocity = velocity.length()
