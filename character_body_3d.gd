@@ -6,6 +6,7 @@ const SPRINT_SPEED = 10
 const JUMP_VELOCITY = 4.5
 
 @onready var animation_tree: AnimationTree = $AnimationTree
+@onready var animation_player: AnimationPlayer = $"Y Bot/AnimationPlayer"
 
 #region Camera
 # === NODES === #
@@ -22,7 +23,8 @@ enum states
   COMBAT,
   UI,
   PAUSED,
-  CUTSCENE
+  CUTSCENE,
+  OVERRIDE_CONTROL
 }
 var current_state:states = states.WANDER
 
@@ -56,8 +58,8 @@ var cam_pos_left:Vector3 = Vector3(0.3, 0.7, -0.3)
 
 var camera_input_dir:Vector2 = Vector2.ZERO
 
-var guard_positions:Array[Vector2] = [Vector2(0,0), Vector2(0,1), Vector2(1,1), Vector2(1,0), Vector2(1,-1),
-                                      Vector2(-1,-1), Vector2(-1, 0), Vector2(-1,1)]
+var guard_positions:Array[Vector2] = [Vector2(0,0), Vector2(0,0.5), Vector2(0.5,0.5), Vector2(0.5,0), Vector2(0.5,-0.5),
+                                      Vector2(-0.5,-0.5), Vector2(-0.5, 0), Vector2(-0.5,0.5)]
 
 func _ready() -> void:
   current_speed = RUN_SPEED
@@ -100,7 +102,35 @@ func _unhandled_input(event: InputEvent) -> void:
   )
   if is_cam_motion:
     camera_input_dir = event.screen_relative * camera_sensitivity
-    if current_state == states.COMBAT: aim_melee_weapon()
+    if current_state == states.COMBAT:   
+      var last_dist:float = 100.0
+      var cam_pos:Vector2 = Vector2(event.screen_relative.x, -event.screen_relative.y)
+      for x in guard_positions.size():
+        if guard_positions[x].distance_to(cam_pos) < last_dist: 
+          last_dist = guard_positions[x].distance_to(cam_pos)
+          set_guard(x)
+          SignalManager.emit_signal("_send_block_to_ui", x)
+          
+## SETS GUARD STATE & ANIMATION
+func set_guard(index:int = 0):
+  match index:
+    0:
+      current_guard = guards.MIDDLE
+      
+    1:
+      current_guard = guards.HIGH
+    2:
+      current_guard = guards.HIGH_RIGHT
+    3:
+      current_guard = guards.RIGHT
+    3:
+      current_guard = guards.LOW_RIGHT
+    5:
+      current_guard = guards.LOW_LEFT
+    6:
+      current_guard = guards.LEFT
+    7:
+      current_guard = guards.HIGH_LEFT
 
 ## SETS WALKING OR RUNNING SPEED
 func set_walk_run() -> bool:
@@ -151,17 +181,6 @@ func set_player_state(state:states):
       UiManager.set_combat()
     
   if state != current_state: current_state = state
-
-func aim_melee_weapon():
-  var previous_dist:float = 1000
-  
-  for x in guard_positions.size() -1:
-    if camera_input_dir.distance_to(guard_positions[x]) < previous_dist: 
-      previous_dist = camera_input_dir.distance_to(guard_positions[x])
-      current_guard = guards.get(x, 0)
-  
-  #print(guards.keys()[current_guard])
-  print(str(camera_input_dir))
 
 ## Handles Movement
 func _physics_process(delta: float) -> void:
