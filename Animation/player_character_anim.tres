@@ -1,0 +1,94 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=19 format=3 uid="uid://bw3l5eo6r6u80"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0aovh"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fhr3q"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bjb0i"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6e1h8"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qsqtf"]
+advance_mode = 2
+
+[sub_resource type="Curve" id="Curve_mhhcc"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nvc3x"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_mhhcc")
+advance_mode = 2
+advance_expression = "linear_velocity > 0"
+
+[sub_resource type="Curve" id="Curve_g6fmn"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6k8qh"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_g6fmn")
+advance_mode = 2
+advance_expression = "linear_velocity == 0"
+
+[sub_resource type="Curve" id="Curve_sdr3a"]
+_data = [Vector2(0, 0.0224719), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kqwel"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_sdr3a")
+advance_mode = 2
+advance_expression = "linear_velocity > WALK_SPEED + 1"
+
+[sub_resource type="Curve" id="Curve_aavgj"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ni4i4"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_aavgj")
+advance_mode = 2
+advance_expression = "linear_velocity < RUN_SPEED"
+
+[sub_resource type="Curve" id="Curve_ho6yo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iw2fg"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_ho6yo")
+advance_mode = 2
+advance_expression = "linear_velocity > RUN_SPEED + 1"
+
+[sub_resource type="Curve" id="Curve_ygacq"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dfj5y"]
+xfade_time = 0.2
+xfade_curve = SubResource("Curve_ygacq")
+advance_mode = 2
+advance_expression = "linear_velocity < SPRINT_SPEED"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tciml"]
+switch_mode = 2
+advance_mode = 0
+
+[resource]
+states/End/position = Vector2(881, 100)
+states/Idle/node = SubResource("AnimationNodeAnimation_0aovh")
+states/Idle/position = Vector2(321, 100)
+states/Run/node = SubResource("AnimationNodeAnimation_fhr3q")
+states/Run/position = Vector2(556, 100)
+states/Sprint/node = SubResource("AnimationNodeAnimation_bjb0i")
+states/Sprint/position = Vector2(680, 100)
+states/Start/position = Vector2(194, 100)
+states/Walk/node = SubResource("AnimationNodeAnimation_6e1h8")
+states/Walk/position = Vector2(435, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_qsqtf"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_nvc3x"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_6k8qh"), "Walk", "Run", SubResource("AnimationNodeStateMachineTransition_kqwel"), "Run", "Walk", SubResource("AnimationNodeStateMachineTransition_ni4i4"), "Run", "Sprint", SubResource("AnimationNodeStateMachineTransition_iw2fg"), "Sprint", "Run", SubResource("AnimationNodeStateMachineTransition_dfj5y"), "Sprint", "End", SubResource("AnimationNodeStateMachineTransition_tciml")]
+graph_offset = Vector2(-20, -15.5695)
