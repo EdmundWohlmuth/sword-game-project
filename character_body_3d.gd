@@ -7,6 +7,8 @@ const JUMP_VELOCITY = 4.5
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $"Y Bot/AnimationPlayer"
+@onready var aim_cooldown_timer: Timer = $AimCooldownTimer
+var can_aim:bool = true
 
 #region Camera
 # === NODES === #
@@ -93,7 +95,8 @@ func _input(event: InputEvent) -> void:
   if event.is_action_pressed("Draw_Short"): toggle_short_weapon()
     
   if event.is_action_pressed("Switch_Shoulder_View"): toggle_shoulder_view()
-
+  
+  if event.is_action_pressed("Attack1") && current_state == states.COMBAT: melee_attack()
 
 ## Mouse Movement (Cam look) & Guard Positions w/ Mouse Movement
 func _unhandled_input(event: InputEvent) -> void:
@@ -102,22 +105,29 @@ func _unhandled_input(event: InputEvent) -> void:
   )
   if is_cam_motion:
     camera_input_dir = event.screen_relative * camera_sensitivity
-    if current_state == states.COMBAT:   
-      var last_dist:float = 100.0
+    if current_state == states.COMBAT && can_aim: 
       var cam_pos:Vector2 = Vector2(event.screen_relative.x, -event.screen_relative.y)
-      for x in guard_positions.size():
-        if guard_positions[x].distance_to(cam_pos) < last_dist: 
-          last_dist = guard_positions[x].distance_to(cam_pos)
-          set_guard(x)
-          animation_tree.set("parameters/GuardAnimBlend2D/blend_position", guard_positions[x])
-          SignalManager.emit_signal("_send_block_to_ui", x)
+      cam_mouse_input(cam_pos)
+
+func cam_mouse_input(cam_pos:Vector2):
+  var last_dist:float = 100.0
+  for x in guard_positions.size():
+    if guard_positions[x].distance_to(cam_pos) < last_dist: 
+      last_dist = guard_positions[x].distance_to(cam_pos)
+      set_guard(x)
+      
+      animation_tree.set("parameters/GuardAnimBlend2D/blend_position", guard_positions[x])
+      SignalManager.emit_signal("_send_block_to_ui", x)
+      
+      can_aim = false
+      aim_cooldown_timer.start()
+      
           
 ## SETS GUARD STATE & ANIMATION
 func set_guard(index:int = 0):
   match index:
     0:
-      current_guard = guards.MIDDLE
-      
+      current_guard = guards.MIDDLE   
     1:
       current_guard = guards.HIGH
     2:
@@ -149,6 +159,7 @@ func toggle_long_weapon():
     else: 
       is_long_drawn = true
       SignalManager.emit_signal("_toggle_sheath", false)
+      set_guard(0)
       set_player_state(states.COMBAT)
 
 ## DRAWS / WITHDRAWS PLAYERS SHORT WEAPON
@@ -161,8 +172,22 @@ func toggle_short_weapon():
     else: 
       is_short_drawn = true
       set_player_state(states.COMBAT)
- 
-##TESTS
+
+
+func melee_attack():
+  if current_guard == guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
+  else: camera_input_dir = camera_input_dir * -1
+  match current_guard:
+    guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
+    guards.HIGH_RIGHT: camera_input_dir = Vector2(-0.5, -0.5)
+    guards.RIGHT: camera_input_dir = Vector2(-0.5, 0.0)
+    guards.LOW_RIGHT: camera_input_dir = Vector2(-0.5, 0.5)
+    guards.LOW_LEFT: camera_input_dir = Vector2(0.5, 0.5)
+    guards.LEFT: camera_input_dir = Vector2(0.5, 0)
+    guards.HIGH_LEFT: camera_input_dir = Vector2(0.5, -0.5)
+  
+  cam_mouse_input(camera_input_dir)
+  #print("SWOOSH " + str(camera_input_dir))
 
 ## SWITCHES WHICH SHOULDER THE CAMERA IS OVER
 func toggle_shoulder_view():
@@ -220,3 +245,7 @@ func _physics_process(delta: float) -> void:
   
   #print(str(linear_velocity))
   linear_velocity = velocity.length()
+
+
+func _on_aim_cooldown_timer_timeout() -> void:
+  can_aim = true

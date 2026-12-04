@@ -2370,3 +2370,8 @@ advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../Y Bot/AnimationPlayer")
 parameters/Blend2/blend_amount = 1.0
 parameters/GuardAnimBlend2D/blend_position = Vector2(0, 0)
+
+[node name="AimCooldownTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="timeout" from="AimCooldownTimer" to="." method="_on_aim_cooldown_timer_timeout"]

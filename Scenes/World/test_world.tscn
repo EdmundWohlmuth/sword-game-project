@@ -18,7 +18,7 @@ sdfgi_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000499994, 0)
 material_override = SubResource("StandardMaterial3D_skmq4")
 use_collision = true
-size = Vector3(16, 0.001, 16)
+size = Vector3(64, 0.001, 64)
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("2_18ja4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
