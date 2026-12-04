@@ -95,7 +95,7 @@ func _input(event: InputEvent) -> void:
   if event.is_action_pressed("Switch_Shoulder_View"): toggle_shoulder_view()
 
 
-## Mouse Movement
+## Mouse Movement (Cam look) & Guard Positions w/ Mouse Movement
 func _unhandled_input(event: InputEvent) -> void:
   var is_cam_motion := (
     event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
@@ -109,6 +109,7 @@ func _unhandled_input(event: InputEvent) -> void:
         if guard_positions[x].distance_to(cam_pos) < last_dist: 
           last_dist = guard_positions[x].distance_to(cam_pos)
           set_guard(x)
+          animation_tree.set("parameters/GuardAnimBlend2D/blend_position", guard_positions[x])
           SignalManager.emit_signal("_send_block_to_ui", x)
           
 ## SETS GUARD STATE & ANIMATION
@@ -144,8 +145,10 @@ func toggle_long_weapon():
     if is_long_drawn: 
       is_long_drawn = false
       set_player_state(states.WANDER)
+      SignalManager.emit_signal("_toggle_sheath", true)
     else: 
       is_long_drawn = true
+      SignalManager.emit_signal("_toggle_sheath", false)
       set_player_state(states.COMBAT)
 
 ## DRAWS / WITHDRAWS PLAYERS SHORT WEAPON
@@ -175,9 +178,11 @@ func set_player_state(state:states):
   match state:
     states.WANDER:
       current_speed = RUN_SPEED
+      animation_tree.tree_root.get_node("Blend2").filter_enabled = false
       UiManager.set_wander()
     states.COMBAT:
       current_speed = WALK_SPEED
+      animation_tree.tree_root.get_node("Blend2").filter_enabled = true
       UiManager.set_combat()
     
   if state != current_state: current_state = state
