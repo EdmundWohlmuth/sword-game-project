@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=4 uid="uid://by76xlacppq0c"]
+[gd_scene load_steps=63 format=4 uid="uid://by76xlacppq0c"]
 
 [ext_resource type="Script" uid="uid://b50s5til41onv" path="res://character_body_3d.gd" id="1_cnrop"]
 [ext_resource type="Animation" uid="uid://li7r0e03ekb0" path="res://Animation/TEMP/Idle.res" id="2_hplj0"]
@@ -17,6 +17,7 @@
 [ext_resource type="Animation" uid="uid://ciqgv2y2xaifl" path="res://Animation/TEMP/Guards/Left.res" id="13_7p3fh"]
 [ext_resource type="Animation" uid="uid://cv4r56g4npegl" path="res://Animation/TEMP/Guards/High_Left.res" id="14_5o7ae"]
 [ext_resource type="Animation" uid="uid://b5i4ee8wm4a1k" path="res://Animation/TEMP/Guards/Mid_Guard.res" id="15_kiv1p"]
+[ext_resource type="PackedScene" uid="uid://c63a7e67pc8ag" path="res://Nodes/combat_node.tscn" id="18_6ak1r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1w75v"]
 radius = 0.286175
@@ -2372,5 +2373,7 @@ parameters/GuardAnimBlend2D/blend_position = Vector2(0, 0)
 
 [node name="AimCooldownTimer" type="Timer" parent="."]
 wait_time = 0.1
+
+[node name="CombatNode" parent="." instance=ExtResource("18_6ak1r")]
 
 [connection signal="timeout" from="AimCooldownTimer" to="." method="_on_aim_cooldown_timer_timeout"]

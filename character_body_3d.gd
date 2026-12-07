@@ -8,7 +8,10 @@ const JUMP_VELOCITY = 4.5
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $"Y Bot/AnimationPlayer"
 @onready var char_mesh: Node3D = $"Y Bot"
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var aim_cooldown_timer: Timer = $AimCooldownTimer
+@onready var combat_node: Node3D = $CombatNode
+
 var can_aim:bool = true
 
 #region Camera
@@ -68,6 +71,7 @@ var guard_positions:Array[Vector2] = [Vector2(0,0), Vector2(0,0.5), Vector2(0.5,
 
 func _ready() -> void:
   current_speed = RUN_SPEED
+  GameManager.player = self
   Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 ## Specific Key Inputs
@@ -257,10 +261,15 @@ func _physics_process(delta: float) -> void:
     var target_angle := Vector3.BACK.signed_angle_to(last_move_dir, Vector3.UP)
     char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, target_angle, 10 * delta)
     
-  else:
-    rotation.y += camera_input_dir.y * delta
+  elif current_state == states.COMBAT:
+    if combat_node.in_combat: 
+      rotation.y += camera_input_dir.y * delta
+      ## REPLACE WITH LOOK AT COMBAT NODE TARGET
+      
+      
     char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, cam_pivot.rotation.y, 10 * delta)
-  #print(str(linear_velocity))
+    
+  
   linear_velocity = velocity.length()
 
 
