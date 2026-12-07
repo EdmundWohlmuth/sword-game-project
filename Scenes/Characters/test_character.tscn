@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://6e4v6yubtcec"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3arai"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_6fqug"]
+
+[node name="TestCharacter" type="CharacterBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_3arai")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_6fqug")

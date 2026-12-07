@@ -7,6 +7,7 @@ const JUMP_VELOCITY = 4.5
 
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var animation_player: AnimationPlayer = $"Y Bot/AnimationPlayer"
+@onready var char_mesh: Node3D = $"Y Bot"
 @onready var aim_cooldown_timer: Timer = $AimCooldownTimer
 var can_aim:bool = true
 
@@ -45,6 +46,8 @@ var current_guard:guards = guards.MIDDLE
 
 var current_speed:float = 0
 var linear_velocity:float = 0
+
+var last_move_dir:Vector3 = Vector3.BACK
 
 var toggle_walk:bool = false
 
@@ -116,14 +119,14 @@ func cam_mouse_input(cam_pos:Vector2):
       last_dist = guard_positions[x].distance_to(cam_pos)
       set_guard(x)
       
-      animation_tree.set("parameters/GuardAnimBlend2D/blend_position", guard_positions[x])
+      animation_tree.set("parameters/GuardAnimBlend2D/blend_position",guard_positions[x])
       SignalManager.emit_signal("_send_block_to_ui", x)
       
       can_aim = false
       aim_cooldown_timer.start()
       
           
-## SETS GUARD STATE & ANIMATION
+## SETS GUARD STATE
 func set_guard(index:int = 0):
   match index:
     0:
@@ -175,8 +178,8 @@ func toggle_short_weapon():
 
 
 func melee_attack():
-  if current_guard == guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
-  else: camera_input_dir = camera_input_dir * -1
+  #if current_guard == guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
+  #else: camera_input_dir = camera_input_dir * -1
   match current_guard:
     guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
     guards.HIGH_RIGHT: camera_input_dir = Vector2(-0.5, -0.5)
@@ -218,22 +221,26 @@ func _physics_process(delta: float) -> void:
   if not is_on_floor():
     velocity += get_gravity() * delta
 
+
   # Handles Camera
-  cam_pivot.rotation.x += camera_input_dir.y * delta
-  
   if current_state == states.WANDER: cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -PI / 2.0, PI / 3.0)
   elif current_state == states.COMBAT: cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -PI / 24.0, PI / 24.0)
+ 
+  if current_state == states.WANDER:
+    cam_pivot.rotation.y -= camera_input_dir.x * delta # HORIZONTAL
+  else: pass
   
-  rotation.y -= camera_input_dir.x * delta
+  cam_pivot.rotation.x += camera_input_dir.y * delta # VERTICAL
   camera_input_dir = Vector2.ZERO
   
-  # Handle jump.
-  #if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-    #velocity.y = JUMP_VELOCITY
+  # Set "Forwards" Direction be be the camera's facing
+  var forward := camera_3d.global_basis.z
+  var right := camera_3d.global_basis.x
 
   # Get the input direction and handle the movement/deceleration.
   var input_dir := Input.get_vector("Right", "Left", "Backward", "Forward")
-  var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+  var direction := forward * -input_dir.y + right * -input_dir.x
+  #direction = direction.normalized()
   if direction:
     velocity.x = direction.x * current_speed
     velocity.z = direction.z * current_speed
@@ -243,6 +250,16 @@ func _physics_process(delta: float) -> void:
 
   move_and_slide()
   
+  if current_state == states.WANDER:
+    if direction:
+      last_move_dir = direction
+    
+    var target_angle := Vector3.BACK.signed_angle_to(last_move_dir, Vector3.UP)
+    char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, target_angle, 10 * delta)
+    
+  else:
+    rotation.y += camera_input_dir.y * delta
+    char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, cam_pivot.rotation.y, 10 * delta)
   #print(str(linear_velocity))
   linear_velocity = velocity.length()
 
