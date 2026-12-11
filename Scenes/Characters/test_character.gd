@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var ray_cast: RayCast3D = $RayCast3D
-@onready var combat_node: Node3D = $CombatNode
+@onready var combat_node:CombatNode = $CombatNode
 
 func _physics_process(delta: float) -> void:
   ray_cast.look_at(GameManager.player.position)

@@ -2333,7 +2333,7 @@ mesh = SubResource("ArrayMesh_pury6")
 skin = SubResource("Skin_ykr3b")
 
 [node name="RHandBoneAttachment" type="BoneAttachment3D" parent="Y Bot/Skeleton3D"]
-transform = Transform3D(0.409201, 0.0302886, 0.911941, 0.0668344, -0.997759, 0.00314917, 0.909994, 0.0596607, -0.410309, -0.244251, 0.83578, 0.00813431)
+transform = Transform3D(0.397195, 0.0233586, 0.917436, 0.0708689, -0.997472, -0.00528556, 0.914994, 0.0671172, -0.397847, -0.242548, 0.84204, -0.00247322)
 bone_name = "mixamorig_RightHand"
 bone_idx = 34
 
@@ -2341,7 +2341,7 @@ bone_idx = 34
 transform = Transform3D(0.152426, 0.113375, -0.0625473, 0.124997, -0.154049, 0.0253819, -0.0337886, -0.0584357, -0.188264, 0.0208015, 0.0552181, 0.484227)
 
 [node name="HipBoneAttachmentD" type="BoneAttachment3D" parent="Y Bot/Skeleton3D"]
-transform = Transform3D(0.994571, 0.055163, -0.0882381, -0.0484731, 0.99591, 0.0762431, 0.092083, -0.071552, 0.993177, -0.00394797, 0.989354, 0.00751528)
+transform = Transform3D(0.994147, 0.0597181, -0.0900284, -0.0536352, 0.996206, 0.0685363, 0.0937796, -0.0633065, 0.993578, 0.00349264, 0.99004, -0.00241562)
 bone_name = "mixamorig_Hips"
 bone_idx = 0
 
@@ -2375,5 +2375,6 @@ parameters/GuardAnimBlend2D/blend_position = Vector2(0, 0)
 wait_time = 0.1
 
 [node name="CombatNode" parent="." instance=ExtResource("18_6ak1r")]
+current_weapon_type = 0
 
 [connection signal="timeout" from="AimCooldownTimer" to="." method="_on_aim_cooldown_timer_timeout"]

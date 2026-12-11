@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b808rxr2mtje0"]
+
+[ext_resource type="Script" uid="uid://rpjlv8hqvwqe" path="res://Nodes/health_node.gd" id="1_xadbp"]
+
+[node name="health_node" type="Node3D"]
+script = ExtResource("1_xadbp")

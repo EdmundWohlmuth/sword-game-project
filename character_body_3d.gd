@@ -10,7 +10,7 @@ const JUMP_VELOCITY = 4.5
 @onready var char_mesh: Node3D = $"Y Bot"
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var aim_cooldown_timer: Timer = $AimCooldownTimer
-@onready var combat_node: Node3D = $CombatNode
+@onready var combat_node:CombatNode = $CombatNode
 
 var can_aim:bool = true
 
@@ -33,19 +33,6 @@ enum states
   OVERRIDE_CONTROL
 }
 var current_state:states = states.WANDER
-
-enum guards
-{
-  MIDDLE,
-  HIGH,
-  HIGH_RIGHT,
-  RIGHT,
-  LOW_RIGHT,
-  LOW_LEFT,
-  LEFT,
-  HIGH_LEFT
-}
-var current_guard:guards = guards.MIDDLE
 
 var current_speed:float = 0
 var linear_velocity:float = 0
@@ -121,7 +108,7 @@ func cam_mouse_input(cam_pos:Vector2):
   for x in guard_positions.size():
     if guard_positions[x].distance_to(cam_pos) < last_dist: 
       last_dist = guard_positions[x].distance_to(cam_pos)
-      set_guard(x)
+      combat_node.set_guard(x)
       
       animation_tree.set("parameters/GuardAnimBlend2D/blend_position",guard_positions[x])
       SignalManager.emit_signal("_send_block_to_ui", x)
@@ -130,25 +117,7 @@ func cam_mouse_input(cam_pos:Vector2):
       aim_cooldown_timer.start()
       
           
-## SETS GUARD STATE
-func set_guard(index:int = 0):
-  match index:
-    0:
-      current_guard = guards.MIDDLE   
-    1:
-      current_guard = guards.HIGH
-    2:
-      current_guard = guards.HIGH_RIGHT
-    3:
-      current_guard = guards.RIGHT
-    3:
-      current_guard = guards.LOW_RIGHT
-    5:
-      current_guard = guards.LOW_LEFT
-    6:
-      current_guard = guards.LEFT
-    7:
-      current_guard = guards.HIGH_LEFT
+
 
 ## SETS WALKING OR RUNNING SPEED
 func set_walk_run() -> bool:
@@ -166,7 +135,7 @@ func toggle_long_weapon():
     else: 
       is_long_drawn = true
       SignalManager.emit_signal("_toggle_sheath", false)
-      set_guard(0)
+      combat_node.set_guard(0)
       set_player_state(states.COMBAT)
 
 ## DRAWS / WITHDRAWS PLAYERS SHORT WEAPON
@@ -184,14 +153,14 @@ func toggle_short_weapon():
 func melee_attack():
   #if current_guard == guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
   #else: camera_input_dir = camera_input_dir * -1
-  match current_guard:
-    guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
-    guards.HIGH_RIGHT: camera_input_dir = Vector2(-0.5, -0.5)
-    guards.RIGHT: camera_input_dir = Vector2(-0.5, 0.0)
-    guards.LOW_RIGHT: camera_input_dir = Vector2(-0.5, 0.5)
-    guards.LOW_LEFT: camera_input_dir = Vector2(0.5, 0.5)
-    guards.LEFT: camera_input_dir = Vector2(0.5, 0)
-    guards.HIGH_LEFT: camera_input_dir = Vector2(0.5, -0.5)
+  match combat_node.current_guard:
+    combat_node.guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
+    combat_node.guards.HIGH_RIGHT: camera_input_dir = Vector2(-0.5, -0.5)
+    combat_node.guards.RIGHT: camera_input_dir = Vector2(-0.5, 0.0)
+    combat_node.guards.LOW_RIGHT: camera_input_dir = Vector2(-0.5, 0.5)
+    combat_node.guards.LOW_LEFT: camera_input_dir = Vector2(0.5, 0.5)
+    combat_node.guards.LEFT: camera_input_dir = Vector2(0.5, 0)
+    combat_node.guards.HIGH_LEFT: camera_input_dir = Vector2(0.5, -0.5)
   
   cam_mouse_input(camera_input_dir)
   #print("SWOOSH " + str(camera_input_dir))

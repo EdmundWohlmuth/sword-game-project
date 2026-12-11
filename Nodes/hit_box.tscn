@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://vp35vwulxgvy"]
+
+[ext_resource type="Script" uid="uid://bj6bsbme5dyyp" path="res://Nodes/hit_box.gd" id="1_kw8kg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6x8v"]
+
+[node name="Hit_Box" type="Node3D"]
+script = ExtResource("1_kw8kg")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_g6x8v")

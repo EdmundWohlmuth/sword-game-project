@@ -9,9 +9,12 @@ albedo_texture = ExtResource("1_1srsd")
 uv1_triplanar = true
 
 [sub_resource type="Environment" id="Environment_18ja4"]
+background_color = Color(5.48691e-06, 0.550055, 0.866893, 1)
 tonemap_mode = 2
 ssao_enabled = true
 sdfgi_enabled = true
+fog_light_color = Color(0.485012, 0.553399, 0.671901, 1)
+fog_depth_curve = 1.86607
 
 [node name="TestWorld" type="Node3D"]
 
@@ -19,7 +22,7 @@ sdfgi_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000499994, 0)
 material_override = SubResource("StandardMaterial3D_skmq4")
 use_collision = true
-size = Vector3(64, 0.001, 64)
+size = Vector3(512, 0.001, 512)
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("2_18ja4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
