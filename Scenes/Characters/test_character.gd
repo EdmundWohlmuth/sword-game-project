@@ -13,17 +13,9 @@ func _physics_process(delta: float) -> void:
     ## ADD Characters to the combat nodes
     if collsion == GameManager.player && !combat_node.in_combat:
       combat_node.add_combatants(collsion)
-      #combat_node.target = collsion
-      #combat_node.start_combat()
       collsion.combat_node.add_combatants(self)
-      #collsion.combat_node.target = self
-      #collsion.combat_node.start_combat()
   
   ## REMOVE CHARACTERS FROM COMBAT
   elif combat_node.in_combat: 
-    #combat_node.target.combat_node.remove_combatants(self)
     combat_node.remove_combatants(combat_node.target)
     combat_node.target.combat_node.remove_combatants(self)
-    #combat_node.target.combat_node.end_combat()
-    #combat_node.end_combat()
-    #combat_node.target = null

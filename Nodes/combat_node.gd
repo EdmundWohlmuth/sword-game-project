@@ -17,8 +17,7 @@ func _process(delta: float) -> void:
 func add_combatants(char_to_add:CharacterBody3D):
   hostiles_array.append(char_to_add)
   
-  if !in_combat: 
-    in_combat = true
+  if !in_combat:
     target = char_to_add
     start_combat()
 
@@ -28,7 +27,6 @@ func start_combat():
 
 func remove_combatants(char_to_remove:CharacterBody3D):
   var remove_index:int = hostiles_array.find(char_to_remove)
-  print("index: "+str(remove_index))
   if hostiles_array[remove_index] == target: 
     hostiles_array.remove_at(remove_index)
     if !hostiles_array.is_empty():
@@ -44,7 +42,7 @@ func end_combat():
   #hostiles_array.clear()
 
 func _input(event: InputEvent) -> void:
-  if event.is_action_pressed("cycle_options"):
+  if event.is_action_pressed("cycle_options") && in_combat:
     if focused_index + 1 == hostiles_array.size():
       focused_index = 0
     else: focused_index += 1

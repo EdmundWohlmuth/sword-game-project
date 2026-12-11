@@ -32,3 +32,6 @@ environment = SubResource("Environment_18ja4")
 
 [node name="TestCharacter" parent="." instance=ExtResource("3_7vjjh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.47057, 0.999999, 13.8833)
+
+[node name="TestCharacter2" parent="." instance=ExtResource("3_7vjjh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.32932, 1, 17.0193)
