@@ -2333,7 +2333,7 @@ mesh = SubResource("ArrayMesh_pury6")
 skin = SubResource("Skin_ykr3b")
 
 [node name="RHandBoneAttachment" type="BoneAttachment3D" parent="Y Bot/Skeleton3D"]
-transform = Transform3D(0.0486881, 0.370764, 0.92745, 0.063657, 0.925512, -0.373331, -0.996783, 0.0772156, 0.0214597, -0.158466, 1.9498, 0.000322698)
+transform = Transform3D(0.409201, 0.0302886, 0.911941, 0.0668344, -0.997759, 0.00314917, 0.909994, 0.0596607, -0.410309, -0.244251, 0.83578, 0.00813431)
 bone_name = "mixamorig_RightHand"
 bone_idx = 34
 
@@ -2341,7 +2341,7 @@ bone_idx = 34
 transform = Transform3D(0.152426, 0.113375, -0.0625473, 0.124997, -0.154049, 0.0253819, -0.0337886, -0.0584357, -0.188264, 0.0208015, 0.0552181, 0.484227)
 
 [node name="HipBoneAttachmentD" type="BoneAttachment3D" parent="Y Bot/Skeleton3D"]
-transform = Transform3D(1, -8.72664e-05, -3.49066e-06, 8.72664e-05, 1, -3.04617e-10, 3.49066e-06, 1.38778e-16, 1, -6.75701e-08, 0.997919, 4.84474e-07)
+transform = Transform3D(0.994571, 0.055163, -0.0882381, -0.0484731, 0.99591, 0.0762431, 0.092083, -0.071552, 0.993177, -0.00394797, 0.989354, 0.00751528)
 bone_name = "mixamorig_Hips"
 bone_idx = 0
 

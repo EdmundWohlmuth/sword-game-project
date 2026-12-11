@@ -230,11 +230,14 @@ func _physics_process(delta: float) -> void:
   if current_state == states.WANDER: cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -PI / 2.0, PI / 3.0)
   elif current_state == states.COMBAT: cam_pivot.rotation.x = clamp(cam_pivot.rotation.x, -PI / 24.0, PI / 24.0)
  
+  # HORIZONTAL
   if current_state == states.WANDER:
-    cam_pivot.rotation.y -= camera_input_dir.x * delta # HORIZONTAL
-  else: pass
+    cam_pivot.rotation.y -= camera_input_dir.x * delta 
+  elif current_state == states.COMBAT:
+    pass
   
-  cam_pivot.rotation.x += camera_input_dir.y * delta # VERTICAL
+  # VERTICAL
+  cam_pivot.rotation.x += camera_input_dir.y * delta 
   camera_input_dir = Vector2.ZERO
   
   # Set "Forwards" Direction be be the camera's facing
@@ -244,7 +247,7 @@ func _physics_process(delta: float) -> void:
   # Get the input direction and handle the movement/deceleration.
   var input_dir := Input.get_vector("Right", "Left", "Backward", "Forward")
   var direction := forward * -input_dir.y + right * -input_dir.x
-  #direction = direction.normalized()
+  direction = direction.normalized()
   if direction:
     velocity.x = direction.x * current_speed
     velocity.z = direction.z * current_speed
@@ -262,14 +265,13 @@ func _physics_process(delta: float) -> void:
     char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, target_angle, 10 * delta)
     
   elif current_state == states.COMBAT:
-    if combat_node.in_combat: 
-      rotation.y += camera_input_dir.y * delta
-      ## REPLACE WITH LOOK AT COMBAT NODE TARGET
+    if combat_node.in_combat:
+      var target_angle := Vector3.BACK.signed_angle_to(combat_node.target.position - position, Vector3.UP)
+      cam_pivot.rotation.y = lerp_angle(cam_pivot.rotation.y, target_angle, 10 * delta)
+      char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, cam_pivot.rotation.y, 10 * delta)
+    else: 
+      char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, cam_pivot.rotation.y, 10 * delta)
       
-      
-    char_mesh.global_rotation.y = lerp_angle(char_mesh.rotation.y, cam_pivot.rotation.y, 10 * delta)
-    
-  
   linear_velocity = velocity.length()
 
 

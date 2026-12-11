@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://6e4v6yubtcec"]
+[gd_scene load_steps=5 format=3 uid="uid://6e4v6yubtcec"]
 
 [ext_resource type="Script" uid="uid://bxvp7ca8mcs3q" path="res://Scenes/Characters/test_character.gd" id="1_6fqug"]
+[ext_resource type="PackedScene" uid="uid://c63a7e67pc8ag" path="res://Nodes/combat_node.tscn" id="2_1dgi1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3arai"]
 
@@ -18,3 +19,5 @@ mesh = SubResource("CapsuleMesh_6fqug")
 [node name="RayCast3D" type="RayCast3D" parent="."]
 target_position = Vector3(0, 0, -10)
 debug_shape_custom_color = Color(0.976471, 0, 0, 1)
+
+[node name="CombatNode" parent="." instance=ExtResource("2_1dgi1")]

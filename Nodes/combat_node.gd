@@ -24,12 +24,24 @@ func add_combatants(char_to_add:CharacterBody3D):
 
 func start_combat():
   print("In combat")
+  in_combat = true
 
-func remove_combatants(char_to_add:CharacterBody3D):
-  hostiles_array.find(char_to_add)
+func remove_combatants(char_to_remove:CharacterBody3D):
+  var remove_index:int = hostiles_array.find(char_to_remove)
+  print("index: "+str(remove_index))
+  if hostiles_array[remove_index] == target: 
+    hostiles_array.remove_at(remove_index)
+    if !hostiles_array.is_empty():
+      target = hostiles_array.pick_random()
+    else:
+      end_combat()
+      
+  
 
 func end_combat():
-  hostiles_array.clear()
+  print("Left combat")
+  in_combat = false
+  #hostiles_array.clear()
 
 func _input(event: InputEvent) -> void:
   if event.is_action_pressed("cycle_options"):
