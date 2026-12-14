@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://h15f2sw3byq7"]
+[gd_scene format=3 uid="uid://h15f2sw3byq7"]
 
 [ext_resource type="Texture2D" uid="uid://vgjh57vpiv41" path="res://Textures/Temp tex/kenney_prototype_textures/dark/texture_01.png" id="1_1srsd"]
 [ext_resource type="PackedScene" uid="uid://by76xlacppq0c" path="res://Art/TEMP/player_character.tscn" id="2_18ja4"]
@@ -16,25 +16,26 @@ sdfgi_enabled = true
 fog_light_color = Color(0.485012, 0.553399, 0.671901, 1)
 fog_depth_curve = 1.86607
 
-[node name="TestWorld" type="Node3D"]
+[node name="TestWorld" type="Node3D" unique_id=1530354426]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="."]
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=103090772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000499994, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_skmq4")
 use_collision = true
 size = Vector3(512, 0.001, 512)
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("2_18ja4")]
+[node name="PlayerCharacter" parent="." unique_id=569288372 instance=ExtResource("2_18ja4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=566795441]
 transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 0, 7.3, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=228663993]
 environment = SubResource("Environment_18ja4")
 
-[node name="TestCharacter" parent="." instance=ExtResource("3_7vjjh")]
+[node name="TestCharacter" parent="." unique_id=496674320 instance=ExtResource("3_7vjjh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.47057, 0.999999, 13.8833)
 
-[node name="TestCharacter2" parent="." instance=ExtResource("3_7vjjh")]
+[node name="TestCharacter2" parent="." unique_id=105723363 instance=ExtResource("3_7vjjh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.32932, 1, 17.0193)
