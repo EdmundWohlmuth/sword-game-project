@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://h15f2sw3byq7"]
 
-[ext_resource type="Texture2D" uid="uid://vgjh57vpiv41" path="res://Textures/Temp tex/kenney_prototype_textures/dark/texture_01.png" id="1_1srsd"]
 [ext_resource type="PackedScene" uid="uid://by76xlacppq0c" path="res://Art/TEMP/player_character.tscn" id="2_18ja4"]
 [ext_resource type="PackedScene" uid="uid://6e4v6yubtcec" path="res://Scenes/Characters/test_character.tscn" id="3_7vjjh"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skmq4"]
-albedo_texture = ExtResource("1_1srsd")
-uv1_triplanar = true
+[ext_resource type="PackedScene" uid="uid://bjjqc3t7yq4si" path="res://Scenes/World/terrain.tscn" id="4_u7hpt"]
 
 [sub_resource type="Environment" id="Environment_18ja4"]
-background_color = Color(5.48691e-06, 0.550055, 0.866893, 1)
+background_mode = 1
+background_color = Color(0.4671948, 0.6914847, 0.88632286, 1)
+background_energy_multiplier = 0.5
 tonemap_mode = 2
 ssao_enabled = true
 sdfgi_enabled = true
@@ -18,15 +16,8 @@ fog_depth_curve = 1.86607
 
 [node name="TestWorld" type="Node3D" unique_id=1530354426]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=103090772]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.000499994, 0)
-visible = false
-material_override = SubResource("StandardMaterial3D_skmq4")
-use_collision = true
-size = Vector3(512, 0.001, 512)
-
 [node name="PlayerCharacter" parent="." unique_id=569288372 instance=ExtResource("2_18ja4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.3, 0.6000001, -109.7)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=566795441]
 transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 0, 7.3, 0)
@@ -35,7 +26,9 @@ transform = Transform3D(1, 0, 0, 0, 0.422618, 0.906308, 0, -0.906308, 0.422618, 
 environment = SubResource("Environment_18ja4")
 
 [node name="TestCharacter" parent="." unique_id=496674320 instance=ExtResource("3_7vjjh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.47057, 0.999999, 13.8833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.47057, 0.29999903, -95.816696)
 
 [node name="TestCharacter2" parent="." unique_id=105723363 instance=ExtResource("3_7vjjh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.32932, 1, 17.0193)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.32932, -0.027876422, -92.680695)
+
+[node name="Terrain" parent="." unique_id=1337241705 instance=ExtResource("4_u7hpt")]

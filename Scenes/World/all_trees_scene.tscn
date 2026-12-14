@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b5k44eby8r0cw"]
+
+[ext_resource type="PackedScene" uid="uid://cyoi48c5oyoij" path="res://Art/Foliage/realistic_trees_collection.glb" id="1_cxvqj"]
+
+[node name="Sketchfab_Scene" unique_id=902500677 instance=ExtResource("1_cxvqj")]
+
+[node name="Tree EZTree0_Large_branches_0" parent="Sketchfab_model/2503230404c048ac8f52c7790943fd2a_fbx/RootNode/Tree EZTree0_Large" parent_id_path=PackedInt32Array(2078568858) index="0" unique_id=1020871513]
+lod_bias = 0.05
+
+[node name="Tree EZTree0_Large_leaves_0" parent="Sketchfab_model/2503230404c048ac8f52c7790943fd2a_fbx/RootNode/Tree EZTree0_Large" parent_id_path=PackedInt32Array(2078568858) index="1" unique_id=720379062]
+lod_bias = 0.05

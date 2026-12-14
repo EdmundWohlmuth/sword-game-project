@@ -25,6 +25,10 @@ GameManager="*res://Managers/GameManager.gd"
 SignalManager="*res://Managers/SignalManager.gd"
 UiManager="*res://Managers/ui_manager.tscn"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 Forward={
