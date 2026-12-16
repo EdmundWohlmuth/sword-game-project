@@ -109,11 +109,11 @@ shadow_mesh = SubResource("ArrayMesh_5mec8")
 [node name="Acer_large_2_LOD1" type="Node3D" unique_id=2108777607]
 
 [node name="Acer_large_2_LOD1_Bark_Mat_0" type="MeshInstance3D" parent="." unique_id=1141192584]
-lod_bias = 0.1
+lod_bias = 0.25
 mesh = SubResource("ArrayMesh_l1cvf")
 skeleton = NodePath("")
 
 [node name="Acer_large_2_LOD1_Cluster_Mat_0" type="MeshInstance3D" parent="." unique_id=108403051]
-lod_bias = 0.1
+lod_bias = 0.25
 mesh = SubResource("ArrayMesh_nda00")
 skeleton = NodePath("")

@@ -105,11 +105,13 @@ shadow_mesh = SubResource("ArrayMesh_7po3s")
 transform = Transform3D(1, 0, 0, 0, -1, -2.0663208e-07, 0, 2.0663208e-07, -1, 0, 0, 0)
 
 [node name="Christmas tree_6_LOD1_Bark_Mat_0" type="MeshInstance3D" parent="." unique_id=782612469]
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, 1, 0, -1, -4.3711395e-08, 0, 0, 0)
 lod_bias = 0.1
 mesh = SubResource("ArrayMesh_ctu6g")
 skeleton = NodePath("")
 
 [node name="Christmas tree_6_LOD1_Brunches_Mat_0" type="MeshInstance3D" parent="." unique_id=1884442865]
+transform = Transform3D(1, 0, 0, 0, -4.3711395e-08, 1, 0, -1, -4.3711395e-08, 0, 0, 0)
 lod_bias = 0.1
 mesh = SubResource("ArrayMesh_j5kr5")
 skeleton = NodePath("")

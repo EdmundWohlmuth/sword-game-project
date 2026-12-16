@@ -45,7 +45,7 @@
 [ext_resource type="PackedScene" uid="uid://gscd4nkut70m" path="res://Art/Foliage/Trees/Fir/fir_M_1.tscn" id="35_yree4"]
 [ext_resource type="PackedScene" uid="uid://b81ac73jbvkvq" path="res://Art/Foliage/Trees/Fir/fir_S_1.tscn" id="36_tvy1p"]
 [ext_resource type="Image" uid="uid://bl3swlgasxldl" path="res://addons/TerrainData/Object_0_0_1.res" id="37_gjv2p"]
-[ext_resource type="PackedScene" uid="uid://mtyx64vllf3x" path="res://Art/Foliage/Trees/Fir/fir_S_2.tscn" id="37_tsia7"]
+[ext_resource type="Image" uid="uid://clprq6resy8al" path="res://addons/TerrainData/Object_0_0_2.res" id="44_yxyvo"]
 
 [sub_resource type="TextureSetResource" id="TextureSetResource_1rua6"]
 name = "Grass"
@@ -153,72 +153,12 @@ albedoTextures = Array[Texture2D]([ExtResource("21_1rua6")])
 [sub_resource type="FoliageResource" id="FoliageResource_5wkxn"]
 definition = SubResource("FoliageDefinitionResource_2w482")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1lb6"]
-resource_name = "GrassAtlas"
-transparency = 4
-cull_mode = 2
-albedo_texture = ExtResource("21_1rua6")
-metallic_texture = ExtResource("22_qgwkl")
-metallic_texture_channel = 2
-roughness_texture = ExtResource("22_qgwkl")
-roughness_texture_channel = 1
-normal_enabled = true
-normal_scale = 0.72129256
-normal_texture = ExtResource("23_b4yf0")
-ao_enabled = true
-ao_texture = ExtResource("22_qgwkl")
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_l60v2"]
-_surfaces = [{
-"aabb": AABB(-0.36791265, -0.44449916, -0.055274345, 0.7803367, 0.9197424, 0.3953706),
-"format": 34896613377,
-"index_count": 54,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
-"name": "GrassAtlas",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("IJAcR/0hAADNnfGxIIAAAE6KRK0IDwAAn6PJSxWTAADYASBznxUAAC/4vGiH3AAAkPMCfK8FAAB3BtlfduwAADw6U99LFQAA76cAALPqAAAEveINAAAAACclcNH//wAAzUXECXALAABisjztie4AALO/duj0DQAAfTiLDgTsAAA0NnyBcxcAAA+hhkarkAAAcaofVzkbAADSLORw5owAALyy8KXZGwAAfTyJi92VAAAmRAZ/oBYAABSrc7IWmwAAi9c7wJ8VAAD1BepRh9wAAK0WSUSvBQAA08bbzXbsAAD29xRESxUAAAgI2Maz6gAAAABAsQAAAAD//6xZ//8AACtqgP1wCwAAVKkBDonuAAAtm4IL9A0AAFJ4//8E7AAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_aoih3"]
-resource_name = "Sketchfab_Scene_Grass large 3_GrassAtlas_0"
-_surfaces = [{
-"aabb": AABB(-0.36791265, -0.44449916, -0.055274345, 0.7803367, 0.9197424, 0.3953706),
-"attribute_data": PackedByteArray("Kq5Co6v5NMmr+UKjKq40yR8GUbZHnc/7R51Rth8Gz/urAW5UHbuHoB27blSrAYegAAAQA7S0r0q0tBADAACvSrCsRtSw+9L7sPtG1LCs0vvntHYArP8HKqz/dgDntAcqHwZRtkedz/tHnVG2HwbP+6sBblQdu4egHbtuVKsBh6AAABADtLSvSrS0EAMAAK9K"),
-"format": 34896613399,
-"index_count": 54,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
-"material": SubResource("StandardMaterial3D_d1lb6"),
-"name": "GrassAtlas",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 36,
-"vertex_data": PackedByteArray("IJAcR/0h3dDNnfGxIIAb1U6KRK0ID5/xn6PJSxWTZ8rYASBznxWWyS/4vGiH3N6wkPMCfK8Fobx3BtlfduwWvTw6U99LFZPV76cAALPq+r8EveINAADmxCclcNH//7HJzUXECXALYbxisjztie5zubO/duj0Ddm5fTiLDgTs+bY0NnyBcxexzg+hhkarkHW/caofVzkbKsfSLORw5ow+x7yy8KXZG/7nfTyJi92V/+cmRAZ/oBbu5BSrc7IWm4vsi9c7wJ8VmuT1BepRh9x+4a0WSUSvBYXe08bbzXbsDOn29xRESxX5+ggI2Maz6qz9AABAsQAA+fn//6xZ///D8CtqgP1wC+7XVKkBDonuB78tm4IL9A3ixlJ4//8E7DPIZzCIP2IujR0NN8sibSXcK9Ms05KoEgyKcCv5lbIr/JX8V3Wq4EsPnahHvJ6zVrmmdA41TwEd/ybdHSwmPg1dPps/35+OOzSeWD8/oFw/QaD7Zrev/Ga2r8hkYrQMbLqtJmZ/qXFhm6pxXSKxNW0Fq0bH6gJ3xe4Dq34dxvcwjQfmZHqvV1cWmLZJwJ9uZ+an")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_l60v2")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_b4yf0"]
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rjtgo"]
-noise = SubResource("FastNoiseLite_b4yf0")
-
-[sub_resource type="FoliageDefinitionResource" id="FoliageDefinitionResource_w8vhk"]
-mesh = SubResource("ArrayMesh_aoih3")
-meshScale = Vector3(3, 3, 3)
-noiseTexture = SubResource("NoiseTexture2D_rjtgo")
-albedoTextures = Array[Texture2D]([ExtResource("21_1rua6")])
-
 [sub_resource type="FoliageResource" id="FoliageResource_e7iny"]
-definition = SubResource("FoliageDefinitionResource_w8vhk")
 
 [sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_2fhwp"]
 randomRotation = true
-randomRotationMin = Vector3(-90, 0, 0)
-randomRotationMax = Vector3(-90, 360, 0)
+randomRotationMin = Vector3(-88, 0, 0)
+randomRotationMax = Vector3(-94, 360, 0)
 randomSize = true
 randomSizeFactorMin = 0.7
 objectScenes = Array[PackedScene]([ExtResource("24_tpbtn"), ExtResource("25_1q666"), ExtResource("26_wfxwx"), ExtResource("27_eneg8"), ExtResource("28_nlfrg")])
@@ -227,16 +167,29 @@ objectScenes = Array[PackedScene]([ExtResource("24_tpbtn"), ExtResource("25_1q66
 definition = SubResource("ObjectDefinitionResource_2fhwp")
 
 [sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_a561o"]
+randomRange = 0.25
+randomRotation = true
+randomRotationMin = Vector3(-4, 0, 0)
+randomRotationMax = Vector3(4, 360, 0)
+randomSize = true
+randomSizeFactorMin = 0.4
 objectScenes = Array[PackedScene]([ExtResource("29_nlfrg"), ExtResource("30_gjv2p"), ExtResource("31_6fca4")])
 
 [sub_resource type="ObjectResource" id="ObjectResource_u02kd"]
 definition = SubResource("ObjectDefinitionResource_a561o")
 
-[sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_u7hpt"]
-objectScenes = Array[PackedScene]([ExtResource("32_ejfwd"), ExtResource("33_yxyvo"), ExtResource("34_1hdbm"), ExtResource("35_yree4"), ExtResource("36_tvy1p"), ExtResource("37_tsia7")])
+[sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_3qi2x"]
+randomRange = 0.25
+randomRotation = true
+randomRotationMin = Vector3(-88, 0, 0)
+randomRotationMax = Vector3(-94, 360, 0)
+randomSize = true
+randomSizeFactorMin = 1.0
+randomSizeFactorMax = 2.0
+objectScenes = Array[PackedScene]([ExtResource("32_ejfwd"), ExtResource("33_yxyvo"), ExtResource("34_1hdbm"), ExtResource("35_yree4"), ExtResource("36_tvy1p")])
 
 [sub_resource type="ObjectResource" id="ObjectResource_7vjjh"]
-definition = SubResource("ObjectDefinitionResource_u7hpt")
+definition = SubResource("ObjectDefinitionResource_3qi2x")
 
 [sub_resource type="WaterResource" id="WaterResource_mv8mp"]
 
@@ -245,7 +198,7 @@ heightMapImage = ExtResource("1_hn86u")
 colorImage = ExtResource("21_mv8mp")
 splatmapsImage = Array[Image]([ExtResource("22_mv8mp"), ExtResource("23_gxa43")])
 foliagesImage = Array[Image]([ExtResource("25_qgwkl"), ExtResource("26_b4yf0")])
-objectsImage = Array[Image]([ExtResource("33_1q666"), ExtResource("37_gjv2p")])
+objectsImage = Array[Image]([ExtResource("33_1q666"), ExtResource("37_gjv2p"), ExtResource("44_yxyvo")])
 waterImage = ExtResource("25_gxa43")
 
 [sub_resource type="ZonesResource" id="ZonesResource_hn86u"]
