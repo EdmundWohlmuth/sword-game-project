@@ -21,9 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://bvoccudig40vo" path="res://Textures/GroundTex/DirtRoadJPG/Ground109_1K-JPG_NormalDX.jpg" id="18_4s32l"]
 [ext_resource type="Texture2D" uid="uid://croys0tw8a6sg" path="res://Textures/GroundTex/DirtRoadJPG/Ground109_1K-JPG_NormalGL.jpg" id="19_t8667"]
 [ext_resource type="Texture2D" uid="uid://c8k6yytw2gavw" path="res://Textures/GroundTex/DirtRoadJPG/Ground109_1K-JPG_Roughness.jpg" id="20_mv8mp"]
+[ext_resource type="Texture2D" uid="uid://dpky3smymcnnc" path="res://Art/Foliage/Grass/grass_pack_of_9_vars_lowpoly_game_ready_0.png" id="21_1rua6"]
 [ext_resource type="Image" uid="uid://c0ix7tbgegtjw" path="res://addons/TerrainData/Color_0_0.res" id="21_mv8mp"]
+[ext_resource type="ArrayMesh" uid="uid://cw8prognvohbu" path="res://Art/Foliage/Grass/grass_01.tres" id="21_w8vhk"]
 [ext_resource type="Image" uid="uid://bo0q1maavd4ih" path="res://addons/TerrainData/Splatmap_0_0_0.res" id="22_mv8mp"]
 [ext_resource type="Image" uid="uid://dstp81s61qepd" path="res://addons/TerrainData/Splatmap_0_0_1.res" id="23_gxa43"]
+[ext_resource type="ArrayMesh" uid="uid://df6y56hrc03e2" path="res://Art/Foliage/Grass/grass_02.tres" id="23_pdj76"]
 [ext_resource type="Image" uid="uid://d3ives6ljtmgf" path="res://addons/TerrainData/Water_0_0.res" id="25_gxa43"]
 
 [sub_resource type="TextureSetResource" id="TextureSetResource_1rua6"]
@@ -68,6 +71,20 @@ heightTexture = ExtResource("10_4s32l")
 [sub_resource type="TextureSetsResource" id="TextureSetsResource_hqtmd"]
 textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_1rua6"), SubResource("TextureSetResource_e7iny"), SubResource("TextureSetResource_ev7xl"), SubResource("TextureSetResource_pf8nu"), SubResource("TextureSetResource_nr2cb")])
 
+[sub_resource type="FoliageDefinitionResource" id="FoliageDefinitionResource_2w482"]
+mesh = ExtResource("21_w8vhk")
+noiseTexture = ExtResource("21_1rua6")
+
+[sub_resource type="FoliageResource" id="FoliageResource_5wkxn"]
+definition = SubResource("FoliageDefinitionResource_2w482")
+
+[sub_resource type="FoliageDefinitionResource" id="FoliageDefinitionResource_w8vhk"]
+mesh = ExtResource("23_pdj76")
+noiseTexture = ExtResource("21_1rua6")
+
+[sub_resource type="FoliageResource" id="FoliageResource_e7iny"]
+definition = SubResource("FoliageDefinitionResource_w8vhk")
+
 [sub_resource type="WaterResource" id="WaterResource_mv8mp"]
 
 [sub_resource type="ZoneResource" id="ZoneResource_8yyva"]
@@ -85,10 +102,11 @@ zones = Array[ZoneResource]([SubResource("ZoneResource_8yyva")])
 dataPath = "res://addons/TerrainData"
 textureSets = SubResource("TextureSetsResource_hqtmd")
 slopeTexturing = true
+foliages = Array[FoliageResource]([SubResource("FoliageResource_5wkxn"), SubResource("FoliageResource_e7iny")])
 waterDefinition = SubResource("WaterResource_mv8mp")
 terrainZones = SubResource("ZonesResource_hn86u")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = false
+metadata/_edit_lock_ = true
 
 [node name="Props" type="Node3D" parent="." unique_id=1284906485]
 
