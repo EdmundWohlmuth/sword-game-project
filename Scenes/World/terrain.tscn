@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bjjqc3t7yq4si"]
+[gd_scene format=4 uid="uid://bjjqc3t7yq4si"]
 
 [ext_resource type="Image" uid="uid://dvmqefy2p73v0" path="res://addons/TerrainData/Heightmap_0_0.res" id="1_hn86u"]
 [ext_resource type="Texture2D" uid="uid://dyjcuq1tj6bkd" path="res://Textures/GroundTex/GrassJPG/Grass008_1K-JPG_Color.jpg" id="1_t8667"]
@@ -23,11 +23,29 @@
 [ext_resource type="Texture2D" uid="uid://c8k6yytw2gavw" path="res://Textures/GroundTex/DirtRoadJPG/Ground109_1K-JPG_Roughness.jpg" id="20_mv8mp"]
 [ext_resource type="Texture2D" uid="uid://dpky3smymcnnc" path="res://Art/Foliage/Grass/grass_pack_of_9_vars_lowpoly_game_ready_0.png" id="21_1rua6"]
 [ext_resource type="Image" uid="uid://c0ix7tbgegtjw" path="res://addons/TerrainData/Color_0_0.res" id="21_mv8mp"]
-[ext_resource type="ArrayMesh" uid="uid://cw8prognvohbu" path="res://Art/Foliage/Grass/grass_01.tres" id="21_w8vhk"]
 [ext_resource type="Image" uid="uid://bo0q1maavd4ih" path="res://addons/TerrainData/Splatmap_0_0_0.res" id="22_mv8mp"]
+[ext_resource type="Texture2D" uid="uid://cga48tvo7d0ic" path="res://Art/Foliage/Grass/grass_pack_of_9_vars_lowpoly_game_ready_1.png" id="22_qgwkl"]
+[ext_resource type="Texture2D" uid="uid://b6if3yixe56g6" path="res://Art/Foliage/Grass/grass_pack_of_9_vars_lowpoly_game_ready_2.png" id="23_b4yf0"]
 [ext_resource type="Image" uid="uid://dstp81s61qepd" path="res://addons/TerrainData/Splatmap_0_0_1.res" id="23_gxa43"]
-[ext_resource type="ArrayMesh" uid="uid://df6y56hrc03e2" path="res://Art/Foliage/Grass/grass_02.tres" id="23_pdj76"]
+[ext_resource type="PackedScene" uid="uid://djvj2ubi1biwx" path="res://Art/Foliage/Trees/birch/birch_1.tscn" id="24_tpbtn"]
+[ext_resource type="PackedScene" uid="uid://ccoqmurmurp06" path="res://Art/Foliage/Trees/birch/birch_2.tscn" id="25_1q666"]
 [ext_resource type="Image" uid="uid://d3ives6ljtmgf" path="res://addons/TerrainData/Water_0_0.res" id="25_gxa43"]
+[ext_resource type="Image" uid="uid://cnw0fr0x6xlwg" path="res://addons/TerrainData/Foliage_0_0_0.res" id="25_qgwkl"]
+[ext_resource type="Image" uid="uid://ba14il8sfu4a7" path="res://addons/TerrainData/Foliage_0_0_1.res" id="26_b4yf0"]
+[ext_resource type="PackedScene" uid="uid://g1tyh1c6moks" path="res://Art/Foliage/Trees/birch/birch_3.tscn" id="26_wfxwx"]
+[ext_resource type="PackedScene" uid="uid://sjrufkc14out" path="res://Art/Foliage/Trees/birch/birch_4.tscn" id="27_eneg8"]
+[ext_resource type="PackedScene" uid="uid://y3xwv45thcac" path="res://Art/Foliage/Trees/birch/birch_5.tscn" id="28_nlfrg"]
+[ext_resource type="PackedScene" uid="uid://cur46elkjaew3" path="res://Art/Foliage/Trees/Maple/map_L_1.tscn" id="29_nlfrg"]
+[ext_resource type="PackedScene" uid="uid://bonbxvbpvljc5" path="res://Art/Foliage/Trees/Maple/map_L_2.tscn" id="30_gjv2p"]
+[ext_resource type="PackedScene" uid="uid://b3a634iylas7r" path="res://Art/Foliage/Trees/Maple/map_L_3.tscn" id="31_6fca4"]
+[ext_resource type="PackedScene" uid="uid://be3dvvw52c578" path="res://Art/Foliage/Trees/Fir/fir_L_1.tscn" id="32_ejfwd"]
+[ext_resource type="Image" uid="uid://bc0du5jm2dm0b" path="res://addons/TerrainData/Object_0_0_0.res" id="33_1q666"]
+[ext_resource type="PackedScene" uid="uid://hbql7xmbld7w" path="res://Art/Foliage/Trees/Fir/fir_L_2.tscn" id="33_yxyvo"]
+[ext_resource type="PackedScene" uid="uid://dnmiv1aqhnxtc" path="res://Art/Foliage/Trees/Fir/Fir_L_3.tscn" id="34_1hdbm"]
+[ext_resource type="PackedScene" uid="uid://gscd4nkut70m" path="res://Art/Foliage/Trees/Fir/fir_M_1.tscn" id="35_yree4"]
+[ext_resource type="PackedScene" uid="uid://b81ac73jbvkvq" path="res://Art/Foliage/Trees/Fir/fir_S_1.tscn" id="36_tvy1p"]
+[ext_resource type="Image" uid="uid://bl3swlgasxldl" path="res://addons/TerrainData/Object_0_0_1.res" id="37_gjv2p"]
+[ext_resource type="PackedScene" uid="uid://mtyx64vllf3x" path="res://Art/Foliage/Trees/Fir/fir_S_2.tscn" id="37_tsia7"]
 
 [sub_resource type="TextureSetResource" id="TextureSetResource_1rua6"]
 name = "Grass"
@@ -71,19 +89,154 @@ heightTexture = ExtResource("10_4s32l")
 [sub_resource type="TextureSetsResource" id="TextureSetsResource_hqtmd"]
 textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_1rua6"), SubResource("TextureSetResource_e7iny"), SubResource("TextureSetResource_ev7xl"), SubResource("TextureSetResource_pf8nu"), SubResource("TextureSetResource_nr2cb")])
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vyn7"]
+resource_name = "GrassAtlas"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("21_1rua6")
+metallic_texture = ExtResource("22_qgwkl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("22_qgwkl")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.72129256
+normal_texture = ExtResource("23_b4yf0")
+ao_enabled = true
+ao_texture = ExtResource("22_qgwkl")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_limqp"]
+_surfaces = [{
+"aabb": AABB(-0.384088, -0.3779396, -0.04169192, 0.784795, 0.7274425, 0.37476143),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("DAANAA4ADAAPAA0AAAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkAEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"lods": [0.32857996, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkA")],
+"name": "GrassAtlas",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("C03//9YFAAAOolwM1+oAALlHD/097QAAYKdLD3ADAAAOA7NAAAAAAPD8hKz//wAA//9epbACAAAAANlHTv0AALsYHQgRAQAAjtLX88L0AADPyvX7/gYAAHogAADU7gAALSz0vh8OAABYmgtLcK8AAC0s9L5wrwAAWJoLSx8OAAAONwK4nwYAAPbkQHqXqgAAgDk/xQOeAACE4gNtMxMAAIp4PezQCgAAeSp7KmPBAADna2LwRsQAABw3VibtBwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_udlgb"]
+resource_name = "Sketchfab_Scene_Grass large 1_GrassAtlas_0"
+_surfaces = [{
+"aabb": AABB(-0.384088, -0.3779396, -0.04169192, 0.784795, 0.7274425, 0.37476143),
+"attribute_data": PackedByteArray("HwZRtkedz/sfBs/7R51RtqsBblQdu4egHbtuVKsBh6AAABADtLSvSrS0EAMAAK9KsKxG1LD70vuwrNL7sPtG1AAAEAO0tK9KAACvSrS0EAMfBlG2R53P+x8Gz/tHnVG2"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("DAANAA4ADAAPAA0AAAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkAEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"lods": [0.32857996, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkA")],
+"material": SubResource("StandardMaterial3D_2vyn7"),
+"name": "GrassAtlas",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("C03//9YFAjkOolwM1+oJRLlHD/097UBJYKdLD3ADPRoOA7NAAAAv3PD8hKz///So//9epbACVs8AANlHTv3sorsYHQgRAb/kjtLX88L0ILvPyvX7/gY333ogAADU7kK0LSz0vh8OSjhYmgtLcK8xTi0s9L5wryNTWJoLSx8OpSQONwK4nwZYM/bkQHqXqkdMgDk/xQOeJlSE4gNtMxNFLYp4PezQCqUyeSp7KmPBUS/na2LwRsRUMhw3VibtB+Ydr9anZEegzl7Gs8tvHqp0UrIS5GFHIVU7ayBKPVoO+k7QJHtMeSQwKTgpby4XGWs0hvM6b/+t0l+exOl0XbLjWBHzFnYbvqlgOtpZd268WWDvtehZq5VMZPOhVmpkrERI")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_limqp")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qgwkl"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_uyay6"]
+noise = SubResource("FastNoiseLite_qgwkl")
+
 [sub_resource type="FoliageDefinitionResource" id="FoliageDefinitionResource_2w482"]
-mesh = ExtResource("21_w8vhk")
-noiseTexture = ExtResource("21_1rua6")
+mesh = SubResource("ArrayMesh_udlgb")
+meshScale = Vector3(3, 3, 3)
+noiseTexture = SubResource("NoiseTexture2D_uyay6")
+albedoTextures = Array[Texture2D]([ExtResource("21_1rua6")])
 
 [sub_resource type="FoliageResource" id="FoliageResource_5wkxn"]
 definition = SubResource("FoliageDefinitionResource_2w482")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1lb6"]
+resource_name = "GrassAtlas"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("21_1rua6")
+metallic_texture = ExtResource("22_qgwkl")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("22_qgwkl")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.72129256
+normal_texture = ExtResource("23_b4yf0")
+ao_enabled = true
+ao_texture = ExtResource("22_qgwkl")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l60v2"]
+_surfaces = [{
+"aabb": AABB(-0.36791265, -0.44449916, -0.055274345, 0.7803367, 0.9197424, 0.3953706),
+"format": 34896613377,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
+"name": "GrassAtlas",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("IJAcR/0hAADNnfGxIIAAAE6KRK0IDwAAn6PJSxWTAADYASBznxUAAC/4vGiH3AAAkPMCfK8FAAB3BtlfduwAADw6U99LFQAA76cAALPqAAAEveINAAAAACclcNH//wAAzUXECXALAABisjztie4AALO/duj0DQAAfTiLDgTsAAA0NnyBcxcAAA+hhkarkAAAcaofVzkbAADSLORw5owAALyy8KXZGwAAfTyJi92VAAAmRAZ/oBYAABSrc7IWmwAAi9c7wJ8VAAD1BepRh9wAAK0WSUSvBQAA08bbzXbsAAD29xRESxUAAAgI2Maz6gAAAABAsQAAAAD//6xZ//8AACtqgP1wCwAAVKkBDonuAAAtm4IL9A0AAFJ4//8E7AAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_aoih3"]
+resource_name = "Sketchfab_Scene_Grass large 3_GrassAtlas_0"
+_surfaces = [{
+"aabb": AABB(-0.36791265, -0.44449916, -0.055274345, 0.7803367, 0.9197424, 0.3953706),
+"attribute_data": PackedByteArray("Kq5Co6v5NMmr+UKjKq40yR8GUbZHnc/7R51Rth8Gz/urAW5UHbuHoB27blSrAYegAAAQA7S0r0q0tBADAACvSrCsRtSw+9L7sPtG1LCs0vvntHYArP8HKqz/dgDntAcqHwZRtkedz/tHnVG2HwbP+6sBblQdu4egHbtuVKsBh6AAABADtLSvSrS0EAMAAK9K"),
+"format": 34896613399,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEA"),
+"material": SubResource("StandardMaterial3D_d1lb6"),
+"name": "GrassAtlas",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("IJAcR/0h3dDNnfGxIIAb1U6KRK0ID5/xn6PJSxWTZ8rYASBznxWWyS/4vGiH3N6wkPMCfK8Fobx3BtlfduwWvTw6U99LFZPV76cAALPq+r8EveINAADmxCclcNH//7HJzUXECXALYbxisjztie5zubO/duj0Ddm5fTiLDgTs+bY0NnyBcxexzg+hhkarkHW/caofVzkbKsfSLORw5ow+x7yy8KXZG/7nfTyJi92V/+cmRAZ/oBbu5BSrc7IWm4vsi9c7wJ8VmuT1BepRh9x+4a0WSUSvBYXe08bbzXbsDOn29xRESxX5+ggI2Maz6qz9AABAsQAA+fn//6xZ///D8CtqgP1wC+7XVKkBDonuB78tm4IL9A3ixlJ4//8E7DPIZzCIP2IujR0NN8sibSXcK9Ms05KoEgyKcCv5lbIr/JX8V3Wq4EsPnahHvJ6zVrmmdA41TwEd/ybdHSwmPg1dPps/35+OOzSeWD8/oFw/QaD7Zrev/Ga2r8hkYrQMbLqtJmZ/qXFhm6pxXSKxNW0Fq0bH6gJ3xe4Dq34dxvcwjQfmZHqvV1cWmLZJwJ9uZ+an")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_l60v2")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b4yf0"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rjtgo"]
+noise = SubResource("FastNoiseLite_b4yf0")
+
 [sub_resource type="FoliageDefinitionResource" id="FoliageDefinitionResource_w8vhk"]
-mesh = ExtResource("23_pdj76")
-noiseTexture = ExtResource("21_1rua6")
+mesh = SubResource("ArrayMesh_aoih3")
+meshScale = Vector3(3, 3, 3)
+noiseTexture = SubResource("NoiseTexture2D_rjtgo")
+albedoTextures = Array[Texture2D]([ExtResource("21_1rua6")])
 
 [sub_resource type="FoliageResource" id="FoliageResource_e7iny"]
 definition = SubResource("FoliageDefinitionResource_w8vhk")
+
+[sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_2fhwp"]
+randomRotation = true
+randomRotationMin = Vector3(-90, 0, 0)
+randomRotationMax = Vector3(-90, 360, 0)
+randomSize = true
+randomSizeFactorMin = 0.7
+objectScenes = Array[PackedScene]([ExtResource("24_tpbtn"), ExtResource("25_1q666"), ExtResource("26_wfxwx"), ExtResource("27_eneg8"), ExtResource("28_nlfrg")])
+
+[sub_resource type="ObjectResource" id="ObjectResource_g8npr"]
+definition = SubResource("ObjectDefinitionResource_2fhwp")
+
+[sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_a561o"]
+objectScenes = Array[PackedScene]([ExtResource("29_nlfrg"), ExtResource("30_gjv2p"), ExtResource("31_6fca4")])
+
+[sub_resource type="ObjectResource" id="ObjectResource_u02kd"]
+definition = SubResource("ObjectDefinitionResource_a561o")
+
+[sub_resource type="ObjectDefinitionResource" id="ObjectDefinitionResource_u7hpt"]
+objectScenes = Array[PackedScene]([ExtResource("32_ejfwd"), ExtResource("33_yxyvo"), ExtResource("34_1hdbm"), ExtResource("35_yree4"), ExtResource("36_tvy1p"), ExtResource("37_tsia7")])
+
+[sub_resource type="ObjectResource" id="ObjectResource_7vjjh"]
+definition = SubResource("ObjectDefinitionResource_u7hpt")
 
 [sub_resource type="WaterResource" id="WaterResource_mv8mp"]
 
@@ -91,6 +244,8 @@ definition = SubResource("FoliageDefinitionResource_w8vhk")
 heightMapImage = ExtResource("1_hn86u")
 colorImage = ExtResource("21_mv8mp")
 splatmapsImage = Array[Image]([ExtResource("22_mv8mp"), ExtResource("23_gxa43")])
+foliagesImage = Array[Image]([ExtResource("25_qgwkl"), ExtResource("26_b4yf0")])
+objectsImage = Array[Image]([ExtResource("33_1q666"), ExtResource("37_gjv2p")])
 waterImage = ExtResource("25_gxa43")
 
 [sub_resource type="ZonesResource" id="ZonesResource_hn86u"]
@@ -103,6 +258,8 @@ dataPath = "res://addons/TerrainData"
 textureSets = SubResource("TextureSetsResource_hqtmd")
 slopeTexturing = true
 foliages = Array[FoliageResource]([SubResource("FoliageResource_5wkxn"), SubResource("FoliageResource_e7iny")])
+objectLoadingStrategy = 2
+objects = Array[ObjectResource]([SubResource("ObjectResource_g8npr"), SubResource("ObjectResource_u02kd"), SubResource("ObjectResource_7vjjh")])
 waterDefinition = SubResource("WaterResource_mv8mp")
 terrainZones = SubResource("ZonesResource_hn86u")
 physics_interpolation_mode = 2
