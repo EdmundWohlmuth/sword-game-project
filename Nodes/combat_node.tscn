@@ -1,6 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://c63a7e67pc8ag"]
+[gd_scene format=3 uid="uid://c63a7e67pc8ag"]
 
 [ext_resource type="Script" uid="uid://bdkuyga5mmr07" path="res://Nodes/combat_node.gd" id="1_lvroe"]
 
-[node name="CombatNode" type="Node3D"]
+[node name="CombatNode" type="Node3D" unique_id=852078563]
 script = ExtResource("1_lvroe")
+
+[node name="SwingDelayTimer" type="Timer" parent="." unique_id=690458407]
+wait_time = 0.25
+
+[node name="HitCast" type="RayCast3D" parent="." unique_id=437842100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+target_position = Vector3(0, 0, -1.2)
+
+[connection signal="timeout" from="SwingDelayTimer" to="." method="_on_swing_delay_timer_timeout"]

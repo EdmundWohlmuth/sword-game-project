@@ -10,7 +10,7 @@ const JUMP_VELOCITY = 4.5
 @onready var char_mesh: Node3D = $"Y Bot"
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var aim_cooldown_timer: Timer = $AimCooldownTimer
-@onready var combat_node:CombatNode = $CombatNode
+@onready var combat_node:CombatNode = $"Y Bot/CombatNode"
 
 var can_aim:bool = true
 
@@ -90,7 +90,7 @@ func _input(event: InputEvent) -> void:
     
   if event.is_action_pressed("Switch_Shoulder_View"): toggle_shoulder_view()
   
-  if event.is_action_pressed("Attack1") && current_state == states.COMBAT: melee_attack()
+  if event.is_action_pressed("Attack1") && current_state == states.COMBAT: start_melee_attack()
 
 ## Mouse Movement (Cam look) & Guard Positions w/ Mouse Movement
 func _unhandled_input(event: InputEvent) -> void:
@@ -115,9 +115,6 @@ func cam_mouse_input(cam_pos:Vector2):
       
       can_aim = false
       aim_cooldown_timer.start()
-      
-          
-
 
 ## SETS WALKING OR RUNNING SPEED
 func set_walk_run() -> bool:
@@ -150,17 +147,33 @@ func toggle_short_weapon():
       set_player_state(states.COMBAT)
 
 
+func start_melee_attack():
+  combat_node.start_swing()
+
 func melee_attack():
   #if current_guard == guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
   #else: camera_input_dir = camera_input_dir * -1
   match combat_node.current_guard:
-    combat_node.guards.HIGH: camera_input_dir = Vector2(-0.5, -0.5)
-    combat_node.guards.HIGH_RIGHT: camera_input_dir = Vector2(-0.5, -0.5)
-    combat_node.guards.RIGHT: camera_input_dir = Vector2(-0.5, 0.0)
-    combat_node.guards.LOW_RIGHT: camera_input_dir = Vector2(-0.5, 0.5)
-    combat_node.guards.LOW_LEFT: camera_input_dir = Vector2(0.5, 0.5)
-    combat_node.guards.LEFT: camera_input_dir = Vector2(0.5, 0)
-    combat_node.guards.HIGH_LEFT: camera_input_dir = Vector2(0.5, -0.5)
+    combat_node.guards.HIGH: 
+      camera_input_dir = Vector2(-0.5, -0.5)
+      
+    combat_node.guards.HIGH_RIGHT: 
+      camera_input_dir = Vector2(-0.5, -0.5)
+      
+    combat_node.guards.RIGHT: 
+      camera_input_dir = Vector2(-0.5, 0.0)
+      
+    combat_node.guards.LOW_RIGHT: 
+      camera_input_dir = Vector2(-0.5, 0.5)
+      
+    combat_node.guards.LOW_LEFT: 
+      camera_input_dir = Vector2(0.5, 0.5)
+      
+    combat_node.guards.LEFT: 
+      camera_input_dir = Vector2(0.5, 0)
+      
+    combat_node.guards.HIGH_LEFT: 
+      camera_input_dir = Vector2(0.5, -0.5)
   
   cam_mouse_input(camera_input_dir)
   #print("SWOOSH " + str(camera_input_dir))
